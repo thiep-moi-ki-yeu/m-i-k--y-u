@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome To My Graduation Day ♥ Thiệp Mời Kỉ Yếu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,800;0,900;1,700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --cream: #F6EFE2;
+      --paper: #FFFBF2;
+      --ink: #141414;
+      --coral: #E64833;
+      --mustard: #F4B942;
+      --teal: #2A9D8F;
+      --mint: #A8DADC;
+      --kraft: #D5A26E;
+      --kraft-dark: #BA844F;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Halftone + Streetwear Doodle Background (sneaker, lightning, smiley, star, zigzag, X) */
+    .bg-scrapbook {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(rgba(20, 20, 20, 0.085) 1.25px, transparent 1.25px),
+        url("data:image/svg+xml,%3Csvg width='190' height='190' viewBox='0 0 190 190' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.24'%3E%3Cpath d='M18 46h28l4 10H14l4-10zm6-10l12 2 4 8H20l4-10z' stroke='%232A9D8F' fill='%23A8DADC' fill-opacity='0.45'/%3E%3Cpath d='M140 22l4 10 10 2-8 7 2 10-8-5-9 5 2-10-8-7 10-2z' stroke='%23E64833' fill='%23E64833' fill-opacity='0.28'/%3E%3Cpath d='M92 78l8-14h-7l6-12' stroke='%23F4B942'/%3E%3Ccircle cx='38' cy='132' r='11' stroke='%23F4B942' fill='%23F4B942' fill-opacity='0.35'/%3E%3Ccircle cx='34' cy='129' r='1.3' fill='%23141414'/%3E%3Ccircle cx='42' cy='129' r='1.3' fill='%23141414'/%3E%3Cpath d='M33 135c3 3 7 3 10 0' stroke='%23141414'/%3E%3Cpath d='M124 118l9 9m0-9l-9 9' stroke='%23141414'/%3E%3Cpath d='M75 156l6-6 6 6 6-6 6 6' stroke='%23E64833'/%3E%3Cpath d='M152 80l10-6m0 0l-3 10m3-10l-10-3' stroke='%232A9D8F'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 16px 16px, 190px 190px;
+    }
+
+    /* Split Paper Curtain Reveal */
+    .split-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      display: flex;
+    }
+    .curtain-half {
+      flex: 1;
+      background: #141414;
+      transform: scaleX(0);
+      transition: transform 0.45s cubic-bezier(0.77, 0, 0.18, 1);
+    }
+    .curtain-left { transform-origin: left center; }
+    .curtain-right { transform-origin: right center; }
+    .split-curtain.closing .curtain-half { transform: scaleX(1); }
+
+    /* Top utility bar */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 60;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .neo-btn-sm {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      padding: 8px 12px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .neo-btn-sm:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--mustard);
+    }
+    .neo-btn-sm:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .neo-btn-sm.hidden { display: none; }
+
+    /* Stage 1: Cardboard Parcel */
+    .stage-parcel {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 20px 32px;
+    }
+    .stage-parcel.hidden { display: none; }
+
+    .parcel-wrapper {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 480px;
+      width: 100%;
+    }
+    .parcel-wrapper:hover { transform: rotate(-1deg) scale(1.02); }
+    .parcel-wrapper.opening .parcel-box {
+      animation: boxPopOpen 0.55s ease-in-out forwards;
+    }
+
+    @keyframes boxPopOpen {
+      0% { transform: rotate(-2deg) scale(1); }
+      25% { transform: rotate(3deg) scale(1.04); }
+      55% { transform: rotate(-4deg) scale(1.06); }
+      100% { transform: rotate(0deg) scale(1.1); }
+    }
+
+    .parcel-box {
+      position: relative;
+      width: 100%;
+      padding: 98px 32px 76px;
+      background-color: var(--kraft);
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(20, 20, 20, 0.048) 0px,
+        rgba(20, 20, 20, 0.048) 3px,
+        transparent 3px,
+        transparent 9px
+      );
+      border: 4px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      transform: rotate(-2deg);
+      text-align: center;
+    }
+
+    .parcel-lid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: var(--kraft-dark);
+      border-bottom: 3px solid var(--ink);
+      transform-origin: top center;
+      transition: transform 0.35s ease;
+    }
+    .parcel-wrapper.opening .parcel-lid {
+      transform: perspective(400px) rotateX(65deg);
+    }
+
+    .masking-tape {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%) rotate(1.2deg);
+      width: 146px;
+      height: 34px;
+      background: rgba(250, 236, 204, 0.96);
+      border-top: 2px solid rgba(20, 20, 20, 0.22);
+      border-bottom: 2px solid rgba(20, 20, 20, 0.22);
+      border-left: 2.5px dashed rgba(20, 20, 20, 0.38);
+      border-right: 2.5px dashed rgba(20, 20, 20, 0.38);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .parcel-wrapper.opening .masking-tape {
+      transform: translateX(-10%) translateY(-34px) rotate(18deg);
+      opacity: 0;
+    }
+
+    .postmark-stamp {
+      position: absolute;
+      top: 26px;
+      right: 20px;
+      width: 70px;
+      height: 70px;
+      border: 2.5px dashed var(--coral);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--coral);
+      font-weight: 900;
+      font-size: 9px;
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+      transform: rotate(14deg);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .postmark-stamp span.star { font-size: 18px; margin: 2px 0; }
+
+    .fragile-tag {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      padding: 4px 10px;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      transform: rotate(-6deg);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .shipping-code {
+      position: absolute;
+      bottom: 18px;
+      right: 20px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 14px;
+      color: rgba(20, 20, 20, 0.72);
+      transform: rotate(2deg);
+    }
+
+    .parcel-from {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .parcel-sender {
+      font-family: 'Anton', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(32px, 7.2vw, 48px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--coral);
+      -webkit-text-stroke: 2px var(--ink);
+      text-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+
+    .parcel-with-love {
+      display: inline-block;
+      background: var(--mustard);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: rotate(1.5deg);
+    }
+
+    .tap-prompt {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral);
+      color: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: tapBounce 1.4s ease-in-out infinite;
+    }
+
+    @keyframes tapBounce {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    /* Stage 2: Unboxed Graduation Collage */
+    .stage-card {
+      position: relative;
+      z-index: 10;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 62px 18px 40px;
+      display: none;
+      opacity: 0;
+      transform: scale(0.96) translateY(16px);
+      transition: opacity 0.48s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-card.visible { display: block; }
+    .stage-card.entered { opacity: 1; transform: scale(1) translateY(0); }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero-kicker {
+      font-family: 'Anton', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(20px, 4vw, 30px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .hero-title {
+      font-family: 'Anton', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(38px, 7.6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--coral);
+      -webkit-text-stroke: 2.5px var(--ink);
+      text-shadow: 4px 4px 0 var(--mustard), 7px 7px 0 var(--ink);
+    }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 840px) {
+      .collage-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    /* Left: 3D Polaroid Stack + Photo Effects */
+    .polaroid-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 8px 10px;
+      perspective: 900px;
+    }
+
+    .polaroid-stack-bg {
+      position: relative;
+      width: 100%;
+      max-width: 344px;
+    }
+    .polaroid-stack-bg::before,
+    .polaroid-stack-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 3px solid var(--ink);
+      pointer-events: none;
+    }
+    .polaroid-stack-bg::before {
+      transform: rotate(4.5deg) translate(8px, 6px);
+      background: var(--mustard);
+      z-index: 1;
+    }
+    .polaroid-stack-bg::after {
+      transform: rotate(-5.5deg) translate(-7px, 8px);
+      background: var(--teal);
+      z-index: 2;
+    }
+
+    .polaroid-card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      background: var(--paper);
+      border: 3.5px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: 14px 14px 18px;
+      transform: rotate(-2deg);
+      cursor: pointer;
+      transition: transform 0.2s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 112px;
+      height: 30px;
+      background: rgba(213, 162, 110, 0.88);
+      border-left: 2px dashed rgba(20, 20, 20, 0.28);
+      border-right: 2px dashed rgba(20, 20, 20, 0.28);
+      z-index: 5;
+    }
+
+    .polaroid-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 2.5px solid var(--ink);
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .polaroid-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0) 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    .polaroid-card:hover .polaroid-glare { transform: translateX(100%); }
+
+    .filter-original img { filter: none; }
+    .filter-film img { filter: contrast(1.08) saturate(1.18) sepia(0.18); }
+    .filter-bw img { filter: grayscale(1) contrast(1.22); }
+    .filter-warm img { filter: saturate(1.3) hue-rotate(-8deg) brightness(1.04); }
+
+    .polaroid-back-overlay {
+      position: absolute;
+      inset: 0;
+      background: #FFFDF7;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        rgba(42, 157, 143, 0.22) 28px
+      );
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 21px;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .polaroid-card.flipped .polaroid-back-overlay {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .polaroid-caption-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .polaroid-caption {
+      font-family: 'Anton', 'Be Vietnam Pro', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .flip-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      white-space: nowrap;
+    }
+
+    .photo-controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 360px;
+    }
+    .fx-chip {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+    .fx-chip.active { background: var(--ink); color: var(--mustard); }
+    .fx-upload { background: var(--mustard); color: var(--ink); }
+
+    /* Right: Graduation Info Stickers + RSVP / Gift Box */
+    .info-collage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stickers-board {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sticker-badge {
+      padding: 12px 18px;
+      border: 3.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      font-weight: 900;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+    .sticker-badge .lbl {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      opacity: 0.88;
+      margin-bottom: 2px;
+    }
+    .sticker-badge .val {
+      display: block;
+      font-family: 'Anton', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(22px, 4.2vw, 28px);
+      letter-spacing: 0.03em;
+    }
+    .sticker-yellow { background: var(--mustard); color: var(--ink); transform: rotate(-2deg); }
+    .sticker-teal { background: var(--teal); color: var(--paper); transform: rotate(1.8deg); }
+    .sticker-coral { background: var(--coral); color: var(--paper); transform: rotate(-1.2deg); }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    @media (min-width: 500px) {
+      .action-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .cta-btn {
+      padding: 13px 16px;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cta-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+    .cta-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .cta-rsvp { background: var(--mustard); color: var(--ink); }
+    .cta-rsvp.confirmed { background: #DFF5EE; color: var(--teal); }
+    .cta-letter { background: var(--coral); color: var(--paper); }
+
+    /* Bottom Quote Box (giaminhh signature) */
+    .quote-box {
+      margin-top: 28px;
+      background: var(--ink);
+      color: var(--cream);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--coral);
+      padding: 18px 22px;
+      transform: rotate(-0.8deg);
+      text-align: center;
+    }
+    .quote-text {
+      font-size: clamp(13px, 2.2vw, 15.5px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.72);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: 3.5px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: 24px 22px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: var(--mustard);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .letter-paper {
+      background-color: #FFFDF7;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(42, 157, 143, 0.22) 32px
+      );
+      border: 2.5px solid var(--ink);
+      padding: 22px 20px;
+      margin-top: 10px;
+    }
+    .wax-seal {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--paper);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      transform: rotate(-6deg);
+    }
+    .letter-body {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 21px;
+      line-height: 32px;
+      white-space: pre-wrap;
+    }
+    .letter-sign {
+      margin-top: 14px;
+      text-align: right;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--coral);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13.5px;
+      border: 2.5px solid var(--ink);
+      background: #FFF;
+      color: var(--ink);
+    }
+    .form-group textarea { min-height: 82px; resize: vertical; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      padding: 11px 14px;
+      color: var(--paper);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--coral); }
+    .btn-secondary { background: var(--teal); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--mustard);
+      border: 2.5px solid var(--mustard);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="bg-scrapbook"></div>
+  <div id="splitCurtain" class="split-curtain">
+    <div class="curtain-half curtain-left"></div>
+    <div class="curtain-half curtain-right"></div>
+  </div>
+
+  <audio id="bgAudio" loop preload="auto"></audio>
+
+  <!-- STAGE 1: CARDBOARD PARCEL -->
+  <main id="stageParcel" class="stage-parcel">
+    <div id="parcelWrapper" class="parcel-wrapper" role="button" tabindex="0" aria-label="Bấm để mở bưu kiện kỉ yếu">
+      <div class="parcel-box">
+        <div class="parcel-lid"></div>
+        <div class="masking-tape"></div>
+        <div class="postmark-stamp">
+          <span id="stampTopDisplay">KỈ YẾU</span>
+          <span class="star">★</span>
+          <span id="stampBottomDisplay">INVITATION</span>
+        </div>
+
+        <div id="parcelFromDisplay" class="parcel-from">FROM</div>
+        <div id="parcelSenderDisplay" class="parcel-sender">PHẠM TUẤN LONG</div>
+        <div id="parcelSubDisplay" class="parcel-with-love">WITH LOVE ♥</div>
+
+        <div id="fragileDisplay" class="fragile-tag">FRAGILE</div>
+        <div id="parcelDateCode" class="shipping-code">GRADUATION DAY</div>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="tap-prompt">
+          <span>✦</span>
+          <span id="tapPromptDisplay">TAP TO OPEN</span>
+          <span>✦</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- STAGE 2: GRADUATION / KỈ YẾU INVITATION COLLAGE -->
+  <main id="stageCard" class="stage-card">
+    <header class="hero-header">
+      <div id="heroKickerDisplay" class="hero-kicker">WELCOME TO MY</div>
+      <h1 id="heroTitleDisplay" class="hero-title">GRADUATION DAY</h1>
+    </header>
+
+    <section class="collage-grid">
+      <!-- Left: 3D Polaroid Stack + Filter Effects -->
+      <div class="polaroid-zone">
+        <div class="polaroid-stack-bg">
+          <div id="polaroidCard" class="polaroid-card filter-original" role="button" tabindex="0" aria-label="Bấm để lật xem mặt sau ảnh">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-img-wrap">
+              <img id="polaroidImg" src="https://cdn.discordapp.com/attachments/1530945673824960735/1586061289430585435/tai_xuong_2.jpg?ex=6b2fee2e&is=6b2e9cae&hm=50245f97f1838b6803d38f85365dfeb95daf61c306e3d78bb8acf18c88948e67&" alt="Ảnh kỉ yếu" />
+              <div class="polaroid-glare"></div>
+              <div id="polaroidBackNote" class="polaroid-back-overlay">
+                “Cảm ơn vì đã cùng nhau<br />đi qua những năm tháng<br />rực rỡ nhất!” ♥
+              </div>
+            </div>
+            <div class="polaroid-caption-row">
+              <span id="polaroidCaption" class="polaroid-caption">PHẠM TUẤN LONG</span>
+              <span class="flip-pill">↻ Lật ảnh</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Stickers + RSVP & Letter -->
+      <div class="info-collage-col">
+        <div class="stickers-board">
+          <div class="sticker-badge sticker-yellow">
+            <span id="lblTimeDisplay" class="lbl">TIME</span>
+            <span id="badgeTime" class="val">9:30 - 11:30</span>
+          </div>
+          <div class="sticker-badge sticker-teal">
+            <span id="lblDateDisplay" class="lbl">NGÀY</span>
+            <span id="badgeDate" class="val">12/12</span>
+          </div>
+          <div class="sticker-badge sticker-coral">
+            <span id="lblPlaceDisplay" class="lbl">TẠI</span>
+            <span id="badgePlace" class="val">THPT / ĐẠI HỌC CỦA BẠN</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btnRsvp" class="cta-btn cta-rsvp" type="button">
+            <span>🙋</span>
+            <span>XÁC NHẬN SẼ ĐẾN</span>
+          </button>
+          <button id="btnOpenLetter" class="cta-btn cta-letter" type="button">
+            <span>✉</span>
+            <span id="letterBtnDisplay">ĐỌC LỜI MỜI</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="quote-box">
+      <p id="quoteDisplay" class="quote-text">
+        “THANH XUÂN NÀY ĐẸP NHẤT KHÔNG PHẢI VÌ CHÚNG TA KHÔNG VẤP NGÃ, MÀ VÌ LUÔN CÓ NHỮNG NGƯỜI BẠN Ở BÊN CÙNG CHỤP TẤM ẢNH CUỐI CẤP.”
+      </p>
+    </div>
+  </main>
+
+  <!-- INVITATION LETTER MODAL -->
+  <div id="letterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle">
+    <div class="modal-box">
+      <button id="closeLetterModal" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <h2 id="letterModalTitle" style="font-size:18px;font-weight:900;text-transform:uppercase;margin-bottom:6px;">
+        Thiệp Mời Kỉ Yếu Chính Thức
+      </h2>
+      <div class="letter-paper">
+        <div class="wax-seal">🎓</div>
+        <div id="letterBodyDisplay" class="letter-body"></div>
+        <div id="letterSignDisplay" class="letter-sign">— PHẠM TUẤN LONG</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const defaultData = {
+      name: "PHẠM TUẤN LONG",
+      heroKicker: "WELCOME TO MY",
+      heroTitle: "GRADUATION DAY",
+      parcelFrom: "FROM",
+      parcelSub: "WITH LOVE ♥",
+      stampTop: "KỈ YẾU",
+      stampBottom: "INVITATION",
+      fragile: "FRAGILE",
+      parcelCode: "GRADUATION DAY",
+      tapPrompt: "TAP TO OPEN",
+      lblTime: "TIME",
+      time: "9:30 - 11:30",
+      lblDate: "NGÀY",
+      date: "CHỦ NHẬT 3/1",
+      lblPlace: "TẠI",
+      place: "THPT CHUYÊN CHU VĂN AN",
+      rsvpText: "XÁC NHẬN SẼ ĐẾN",
+      letterBtn: "ĐỌC LỜI MỜI",
+      letterTitle: "Thiệp Mời Kỉ Yếu Chính Thức",
+      backNote: "DZ",
+      letter:
+        "Gửi mấy đứa bạn thân và những người anh em,\n\nCuối cùng thì ngày chụp kỉ yếu cũng tới rồi! Rất mong mọi người sắp xếp chút thời gian ghé qua chung vui, chụp cùng mình vài tấm ảnh thật cháy để lưu lại làm kỷ niệm.\n\nNhớ lên đồ thật đẹp và đến đúng giờ nhé, có mặt là vui rồi!",
+      musicUrl: "",
+      quote: "THANH XUÂN NÀY ĐẸP NHẤT KHÔNG PHẢI VÌ CHÚNG TA KHÔNG VẤP NGÃ, MÀ VÌ LUÔN CÓ NHỮNG NGƯỜI BẠN Ở BÊN CÙNG CHỤP TẤM ẢNH CUỐI CẤP."
+    };
+
+    let appData = JSON.parse(JSON.stringify(defaultData));
+    let rsvpConfirmed = false;
+    let audioCtx = null;
+    let musicOn = false;
+    let musicTimer = null;
+    let uploadedAudioDataUrl = "";
+
+    function loadBakedConfig() {
+      if (window.__BAKED_DATA__ && typeof window.__BAKED_DATA__ === "object") {
+        appData = Object.assign({}, defaultData, window.__BAKED_DATA__);
+      }
+      if (window.__BAKED_AUDIO__ && typeof window.__BAKED_AUDIO__ === "string") {
+        uploadedAudioDataUrl = window.__BAKED_AUDIO__;
+      }
+    }
+
+    function loadFromHash() {
+      try {
+        const h = window.location.hash;
+        if (h && h.startsWith("#card=")) {
+          const b64 = decodeURIComponent(h.slice(6));
+          const jsonStr = decodeURIComponent(escape(atob(b64)));
+          const parsed = JSON.parse(jsonStr);
+          if (parsed && typeof parsed === "object") {
+            appData = Object.assign({}, defaultData, parsed);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function encodeToHash() {
+      const jsonStr = JSON.stringify(appData);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      return "#card=" + encodeURIComponent(b64);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playTone(freq, duration = 0.25, type = "triangle", gainVal = 0.08) {
+      if (!audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playUnboxSound() {
+      ensureAudio();
+      [392, 493.88, 587.33, 783.99].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.35, "triangle", 0.09), idx * 90);
+      });
+    }
+
+    function playStampSound() {
+      ensureAudio();
+      playTone(523.25, 0.14, "sine", 0.09);
+      setTimeout(() => playTone(659.25, 0.22, "triangle", 0.08), 70);
+    }
+
+    function updateMusicBtn() {
+    }
+
+    function stopMusic() {
+      musicOn = false;
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+      const bg = document.getElementById("bgAudio");
+      if (bg) {
+        bg.pause();
+      }
+      updateMusicBtn();
+    }
+
+    function startSynthLoop() {
+      if (musicTimer) clearInterval(musicTimer);
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
+      let step = 0;
+      playTone(notes[0], 0.45, "sine", 0.05);
+      musicTimer = setInterval(() => {
+        step = (step + 1) % notes.length;
+        playTone(notes[step], 0.45, "sine", 0.045);
+      }, 520);
+    }
+
+    function startMusic() {
+      ensureAudio();
+      stopMusic();
+      musicOn = true;
+      updateMusicBtn();
+
+      const customSrc = uploadedAudioDataUrl || (appData.musicUrl || "").trim();
+      const bg = document.getElementById("bgAudio");
+      if (customSrc && bg) {
+        if (bg.src !== customSrc) bg.src = customSrc;
+        bg.currentTime = 0;
+        const p = bg.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            startSynthLoop();
+          });
+        }
+      } else {
+        startSynthLoop();
+      }
+    }
+
+    function toggleMusic() {
+      if (musicOn) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    }
+
+    function renderData() {
+      document.getElementById("parcelSenderDisplay").textContent = appData.name;
+      document.getElementById("parcelFromDisplay").textContent = appData.parcelFrom;
+      document.getElementById("parcelSubDisplay").textContent = appData.parcelSub;
+      document.getElementById("stampTopDisplay").textContent = appData.stampTop;
+      document.getElementById("stampBottomDisplay").textContent = appData.stampBottom;
+      document.getElementById("fragileDisplay").textContent = appData.fragile;
+      document.getElementById("parcelDateCode").textContent = appData.parcelCode;
+      document.getElementById("tapPromptDisplay").textContent = appData.tapPrompt;
+      document.getElementById("heroKickerDisplay").textContent = appData.heroKicker;
+      document.getElementById("heroTitleDisplay").textContent = appData.heroTitle;
+      document.getElementById("polaroidCaption").textContent = appData.name;
+      document.getElementById("lblTimeDisplay").textContent = appData.lblTime;
+      document.getElementById("badgeTime").textContent = appData.time;
+      document.getElementById("lblDateDisplay").textContent = appData.lblDate;
+      document.getElementById("badgeDate").textContent = appData.date;
+      document.getElementById("lblPlaceDisplay").textContent = appData.lblPlace;
+      document.getElementById("badgePlace").textContent = appData.place;
+      document.getElementById("letterBtnDisplay").textContent = appData.letterBtn;
+      document.getElementById("letterModalTitle").textContent = appData.letterTitle;
+      document.getElementById("polaroidBackNote").textContent = appData.backNote;
+      document.getElementById("quoteDisplay").textContent = "“" + appData.quote + "”";
+      document.getElementById("letterBodyDisplay").textContent = appData.letter;
+      document.getElementById("letterSignDisplay").textContent = "— " + appData.name;
+      if (!rsvpConfirmed) {
+        document.getElementById("btnRsvp").innerHTML = `<span>🙋</span><span>${appData.rsvpText}</span>`;
+      }
+    }
+
+    function openParcel() {
+      const wrapper = document.getElementById("parcelWrapper");
+      if (wrapper.classList.contains("opening")) return;
+      wrapper.classList.add("opening");
+      playUnboxSound();
+      startMusic();
+
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 90,
+          spread: 85,
+          origin: { y: 0.55 },
+          colors: ["#E64833", "#F4B942", "#2A9D8F", "#F6EFE2"]
+        });
+      }
+
+      const curtain = document.getElementById("splitCurtain");
+      setTimeout(() => curtain.classList.add("closing"), 400);
+
+      setTimeout(() => {
+        document.getElementById("stageParcel").classList.add("hidden");
+        const stageCard = document.getElementById("stageCard");
+        stageCard.classList.add("visible");
+        curtain.classList.remove("closing");
+        requestAnimationFrame(() => stageCard.classList.add("entered"));
+        wrapper.classList.remove("opening");
+      }, 880);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadBakedConfig();
+      loadFromHash();
+      renderData();
+
+      const parcelWrapper = document.getElementById("parcelWrapper");
+      parcelWrapper.addEventListener("click", openParcel);
+      parcelWrapper.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openParcel();
+        }
+      });
+
+      // 3D Polaroid Tilt + Flip
+      const polaroid = document.getElementById("polaroidCard");
+      polaroid.addEventListener("mousemove", (e) => {
+        const rect = polaroid.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        polaroid.style.transform = `rotate(-2deg) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.02)`;
+      });
+      polaroid.addEventListener("mouseleave", () => {
+        polaroid.style.transform = "rotate(-2deg)";
+      });
+      polaroid.addEventListener("click", () => polaroid.classList.toggle("flipped"));
+      polaroid.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          polaroid.classList.toggle("flipped");
+        }
+      });
+
+      // RSVP Button
+      const btnRsvp = document.getElementById("btnRsvp");
+      btnRsvp.addEventListener("click", () => {
+        rsvpConfirmed = !rsvpConfirmed;
+        btnRsvp.classList.toggle("confirmed", rsvpConfirmed);
+        btnRsvp.innerHTML = rsvpConfirmed
+          ? "<span>✓</span><span>ĐÃ CHỐT KÈO ĐẾN CHỤP!</span>"
+          : `<span>🙋</span><span>${appData.rsvpText}</span>`;
+        if (rsvpConfirmed) {
+          playUnboxSound();
+          if (typeof confetti === "function") {
+            confetti({
+              particleCount: 70,
+              spread: 75,
+              origin: { y: 0.65 },
+              colors: ["#E64833", "#F4B942", "#2A9D8F"]
+            });
+          }
+          showToast("Hẹn gặp bạn ở buổi chụp kỉ yếu nhé! 🎓");
+        }
+      });
+
+      // Letter Modal
+      document.getElementById("btnOpenLetter").addEventListener("click", () => {
+        playStampSound();
+        document.getElementById("letterModal").classList.add("open");
+      });
+      document.getElementById("closeLetterModal").addEventListener("click", () => {
+        document.getElementById("letterModal").classList.remove("open");
+      });
+      document.getElementById("letterModal").addEventListener("click", (e) => {
+        if (e.target.id === "letterModal") e.currentTarget.classList.remove("open");
+      });
+
+    });
+  </script>
+</body>
+</html>
